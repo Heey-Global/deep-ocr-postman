@@ -1,0 +1,26 @@
+name: Standards
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Report label differences without changing them
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  standards:
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: Heey-Global/.github/.github/workflows/standards.yml@0ea4d78758eaa85bad5b7bfcb49a7d3176db795a # v1.0.0
+    with:
+      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
